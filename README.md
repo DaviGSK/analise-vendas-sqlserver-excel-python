@@ -26,7 +26,7 @@ SQL Server · T-SQL · Excel · Power Query · Python (pyodbc, pandas)
 - `imagens/`: prints do resultado
 
 ## Resultado
-![Dashboard](imagens/dashboard.png)
+![Dashboard](<img width="1088" height="622" alt="Captura de tela 2026-12-01 182027" src="https://github.com/user-attachments/assets/21635a88-3620-4db7-a607-33051d1686bb" />)
 
 ## Como reproduzir
 1. Instale o SQL Server e restaure o banco ContosoRetailDW
