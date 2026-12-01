@@ -1,0 +1,36 @@
+import pyodbc
+import pandas as pd
+import matplotlib as plt
+
+dados_conexão = {
+    'DRIVER'   : '{SQL Server}',
+    'SERVER'   : 'DESKTOP-NRP1SNQ',
+    'DATABASE' : 'AdventureWorksDW2014',
+}
+
+conexao = pyodbc.connect(**dados_conexão)
+print("Conexão bem-sucedida!")
+df = pd.read_sql("SELECT * FROM VENDAS_INTERNET", conexao)
+df.head()
+vendas_categoria = (df.groupby("CATEGORIA_PEDIDO")["QTDE_VENDIDA"]
+                      .sum()
+                      .sort_values(ascending=False))
+
+ax = vendas_categoria.plot(kind="bar", color="#2E75B6", figsize=(7, 4))
+ax.set_title("Total de vendas por categoria (2013)")
+ax.set_xlabel("")
+ax.set_ylabel("Quantidade vendida")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()
+por_pais = (df.groupby("PAÍS")[["RECEITA_VENDA", "CUSTO_VENDA"]]
+              .sum()
+              .sort_values("RECEITA_VENDA", ascending=False))
+
+ax = por_pais.plot(kind="bar", figsize=(9, 4), color=["#2E75B6", "#ED7D31"])
+ax.set_title("Receita e custo por país (2013)")
+ax.set_xlabel("")
+ax.set_ylabel("Valor")
+ax.legend(["Receita", "Custo"])
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
